@@ -15,3 +15,4 @@ Route::get('/deconnexion', [clientC::class, 'deconnexionExecuter']); // user3
 
 Route::get('/connexion', [clientC::class, 'connexionSaisir'])->name('connexion');// user4
 Route::post('/connexion', [clientC::class, 'connexionExecuter']); //user4
+
