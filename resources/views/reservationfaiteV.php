@@ -14,5 +14,6 @@
         Réservation n° <?= $resa->id ?>
         <br>
         Pour le séjour du <?= $resa->datedebut->format('d/m/Y') ?> au <?= $resa->datefin->format('d/m/Y') ?>
+        
     </body>
 </html>
