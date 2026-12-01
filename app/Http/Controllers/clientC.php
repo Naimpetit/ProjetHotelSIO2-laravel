@@ -44,7 +44,7 @@ class clientC extends Controller
             return redirect()->route('client');
         }
 
-        return redirect();//->back()->with('error', 'Identifiants incorrects');
+        return redirect(); //->back()->with('error', 'Identifiants incorrects');  <----- pas compris 
     }
 
     public function deconnexionExecuter()

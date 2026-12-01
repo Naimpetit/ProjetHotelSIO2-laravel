@@ -18,6 +18,7 @@
         </select>
         <?php echo ('<input type="submit" name="btnafficherhotel" value="Afficher" class="btn btn-primary"/>'); ?>
         </form>
+        
         <?php 
         if (isset($_GET['btnafficherhotel'])) {
             $id = $_GET['cbohotel'];
