@@ -24,4 +24,11 @@ class hotelC extends Controller
     {
         return view('rechercherV', ['hotels' => Hotel::all()]);  
     }
+
+    public function rechercherHotel(Request $request)
+    {
+        $id = $request->input('cbohotel');
+        $hotel = Hotel::find($id);
+        return view('rechercherV', ['hotels' => Hotel::all(), 'hotel' => $hotel]);
+    }
 }
