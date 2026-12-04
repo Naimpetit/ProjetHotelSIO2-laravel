@@ -18,27 +18,26 @@
             }
             ?>
         </select>
-        <?php echo ('<input type="submit" name="btnafficherhotel" value="Afficher" class="btn btn-primary"/>'); ?>
-    </form>
-    <form method="get" action="rechercherHotel">
         <?php
-        if (isset($_GET['btnafficherhotel'])) {
-            // $id = $_GET['cbohotel'];
-            if ($hotel) {
+
+        echo ('<input type="submit" name="btnafficherhotel" value="Afficher" class="btn btn-primary"/>');
+
+        if (isset($_GET['btnafficherhotel']) && isset($_REQUEST['btnafficherhotel'])) {
+            if (is_object($hotelToFind)) {
                 echo ('<h2>Informations sur l\'hôtel</h2>');
-                echo ('<p>Nom : ' . $hotel->nom . '</p>');
-                echo ('<p>Adresse : ' . $hotel->rue1 . ' ' . $hotel->rue2 . ' ' . $hotel->cp . '</p>');
-                echo ('<p>Ville : ' . $hotel->ville . '</p>');
-                echo ('<p>Téléphone : ' . $hotel->telephone . '</p>');
+                echo ('<p>Nom : ' . $hotelToFind->nom . '</p>');
+                echo ('<p>Adresse : ' . $hotelToFind->rue1 . ' ' . $hotelToFind->rue2 . ' ' . $hotelToFind->cp . '</p>');
+                echo ('<p>Ville : ' . $hotelToFind->ville . '</p>');
+                echo ('<p>Téléphone : ' . $hotelToFind->telephone . '</p>');
                 echo ('Equipements');
                 echo ('<ul>');
-                foreach ($hotel->equipements as $equipement) {
+                foreach ($hotelToFind->equipements as $equipement) {
                     echo ('<li>' . $equipement->libelle . " " . "<img src='../resources/images/" . $equipement->logo . "' width='20' /></li>");
                 }
                 echo ('</ul>');
                 echo ('Photos:');
                 echo ('<div class="row">');
-                foreach ($hotel->photos as $photo) {
+                foreach ($hotelToFind->photos as $photo) {
                     echo ('<div class="col-md-4">');
                     echo "<img src='../resources/images/" . $photo->nomfichier . "' width='50' />";
                     echo ('</div>');

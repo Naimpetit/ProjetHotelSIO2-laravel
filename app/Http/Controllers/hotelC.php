@@ -12,23 +12,22 @@ class hotelC extends Controller
 {
     public function index()
     {
-        return view('indexV');  
+        return view('indexV');
     }
-    
+
     public function lsthotels()
     {
-        return view('lsthotelV', ['hotels' => Hotel::all()]);  
+        return view('lsthotelV', ['hotels' => Hotel::all()]);
     }
 
-    public function rechercher()
+    public function rechercher(Request $request)
     {
-        return view('rechercherV', ['hotels' => Hotel::all()]);  
-    }
+        $id = $request->cbohotel;
+        if ($id != '') {
+            $hotelToFind = Hotel::find($id);
+            return view('rechercherV', ['hotels' => Hotel::all(), 'hotelToFind' => $hotelToFind]);
+        }
 
-    public function rechercherHotel(Request $request)
-    {
-        $id = $request->input('cbohotel');
-        $hotel = Hotel::find($id);
-        return view('rechercherV', ['hotels' => Hotel::all(), 'hotel' => $hotel]);
+        return view('rechercherV', ['hotels' => Hotel::all()]);
     }
 }
