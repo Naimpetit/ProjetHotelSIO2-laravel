@@ -6,6 +6,7 @@
 
 <?php if(session('client')) { ?> 
     <li><a href=<?php echo url('/reservation'); ?>/>user5</a><br /></li>
+     <li><a href=<?php echo url('/reservationClient'); ?>/>user6</a><br /></li>
     <li><a href=<?php echo url('/deconnexion'); ?>/>déconnexion</a><br /></li>
 <?php } 
 else { ?>

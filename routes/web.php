@@ -20,3 +20,5 @@ Route::post('/connexion', [clientC::class, 'connexionExecuter']); //user4
 
 Route::get('/reservation', [hotelC::class, 'reservationSaisir'])->name('reservation'); //user5
 Route::post('reservation', [hotelC::class, 'reservationCreer']); //user5
+
+Route::get('/reservationClient', [clientC::class, 'reservationClient'])->name('reservationClient'); //user6

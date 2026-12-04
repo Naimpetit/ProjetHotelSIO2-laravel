@@ -47,6 +47,13 @@ class clientC extends Controller
         return redirect(); //->back()->with('error', 'Identifiants incorrects');  <----- pas compris 
     }
 
+    public function reservationClient(Request $request)
+    {
+        $data = Client::find(session('client')->id)->reservations;
+
+        return view('reservationClientV', ['reservations' => $data]);
+    }
+
     public function deconnexionExecuter()
     {
         session(['client' => null]);
