@@ -1,0 +1,698 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Brit Hotel — feuille de style du site
+   Style uniquement : aucune modification du HTML/PHP n'est nécessaire.
+   Chargée après Bootstrap (voir resources/views/bootstrap.inc.php).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #00834f;
+    --green-dark: #006a40;
+    --green-soft: #e8f4ee;
+    --blue: #0077c8;
+    --ink: #17212b;
+    --text: #3b4652;
+    --muted: #6b7682;
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --border: #e2e7e4;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+    --shadow-lg: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 40px rgba(16, 24, 40, .12);
+    --ring: 0 0 0 4px rgba(0, 131, 79, .16);
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 max(1.25rem, calc((100% - 1120px) / 2)) 2rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Pied de page */
+body::after {
+    content: "© Brit Hotel · Hôtels & réservations en ligne";
+    display: block;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+}
+
+a {
+    color: var(--green);
+}
+
+body > h1,
+body > h2 {
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+}
+
+body > h1 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+body > h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: .9rem;
+    border-radius: 4px;
+    background: var(--blue);
+}
+
+body > h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+::selection {
+    background: rgba(0, 131, 79, .18);
+}
+
+/* --------------------------------------------------------------------------
+   Barre de navigation (menu.inc.php)
+   -------------------------------------------------------------------------- */
+body > ul:first-of-type {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+    margin: 0 calc(50% - 50vw) 2.75rem;
+    padding: .8rem calc(50vw - 50%);
+    list-style: none;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 rgba(16, 24, 40, .02);
+}
+
+/* Logo */
+body > ul:first-of-type::before {
+    content: "";
+    width: 150px;
+    height: 46px;
+    margin-right: auto;
+    background: url('../../resources/images/logo.png') left center / contain no-repeat;
+}
+
+body > ul:first-of-type li {
+    margin: 0;
+}
+
+body > ul:first-of-type br {
+    display: none;
+}
+
+body > ul:first-of-type a {
+    display: inline-flex;
+    align-items: center;
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    color: var(--text);
+    font-size: .94rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+body > ul:first-of-type a:hover {
+    background: var(--green-soft);
+    color: var(--green-dark);
+}
+
+body > ul:first-of-type a:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+/* Libellés lisibles à la place de "user1", "user2"... (texte d'origine masqué) */
+body > ul:first-of-type li:first-child a,
+body > ul:first-of-type a[href$="/hotels/"],
+body > ul:first-of-type a[href$="/rechercher/"],
+body > ul:first-of-type a[href$="/client/"],
+body > ul:first-of-type a[href$="/connexion/"],
+body > ul:first-of-type a[href$="/reservation/"],
+body > ul:first-of-type a[href$="/reservationClient/"],
+body > ul:first-of-type a[href$="/deconnexion/"] {
+    font-size: 0;
+}
+
+body > ul:first-of-type li:first-child a::after,
+body > ul:first-of-type a[href$="/hotels/"]::after,
+body > ul:first-of-type a[href$="/rechercher/"]::after,
+body > ul:first-of-type a[href$="/client/"]::after,
+body > ul:first-of-type a[href$="/connexion/"]::after,
+body > ul:first-of-type a[href$="/reservation/"]::after,
+body > ul:first-of-type a[href$="/reservationClient/"]::after,
+body > ul:first-of-type a[href$="/deconnexion/"]::after {
+    font-size: .94rem;
+}
+
+body > ul:first-of-type li:first-child a::after              { content: "Accueil"; }
+body > ul:first-of-type a[href$="/hotels/"]::after            { content: "Nos hôtels"; }
+body > ul:first-of-type a[href$="/rechercher/"]::after        { content: "Rechercher"; }
+body > ul:first-of-type a[href$="/client/"]::after            { content: "Créer un compte"; }
+body > ul:first-of-type a[href$="/connexion/"]::after         { content: "Connexion"; }
+body > ul:first-of-type a[href$="/reservation/"]::after       { content: "Réserver"; }
+body > ul:first-of-type a[href$="/reservationClient/"]::after { content: "Mes réservations"; }
+body > ul:first-of-type a[href$="/deconnexion/"]::after       { content: "Déconnexion"; }
+
+/* Bouton d'appel à l'action (dernier lien : connexion / déconnexion) */
+body > ul:first-of-type li:last-child {
+    margin-left: .5rem;
+}
+
+body > ul:first-of-type li:last-child a {
+    background: var(--green);
+    color: #fff;
+    font-weight: 600;
+    padding-inline: 1.2rem;
+    box-shadow: 0 2px 6px rgba(0, 131, 79, .25);
+}
+
+body > ul:first-of-type li:last-child a:hover {
+    background: var(--green-dark);
+    color: #fff;
+}
+
+body > ul:first-of-type a[href$="/deconnexion/"] {
+    background: transparent !important;
+    color: var(--text) !important;
+    box-shadow: inset 0 0 0 1px var(--border) !important;
+}
+
+body > ul:first-of-type a[href$="/deconnexion/"]:hover {
+    color: #b42318 !important;
+    box-shadow: inset 0 0 0 1px #f3c5c0 !important;
+    background: #fdf2f1 !important;
+}
+
+/* Page active */
+body:has(> h1 + ul):not(:has(> ul:nth-of-type(2) > li)) > ul:first-of-type li:first-child a,
+body:has(> ul:nth-of-type(2) > li) > ul:first-of-type a[href$="/hotels/"],
+body:has(form[action="rechercher"]) > ul:first-of-type a[href$="/rechercher/"],
+body:has(form[action="client"]) > ul:first-of-type a[href$="/client/"],
+body:has(form[action="reservation"]) > ul:first-of-type a[href$="/reservation/"],
+body:has(form[action="reservationClient"]) > ul:first-of-type a[href$="/reservationClient/"] {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Accueil (indexV.php) : bandeau photo
+   -------------------------------------------------------------------------- */
+body:has(> h1 + ul):not(:has(> ul:nth-of-type(2) > li)) > h1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(68vh, 560px);
+    margin: 0;
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    border-radius: 24px;
+    background:
+        linear-gradient(to top, rgba(8, 18, 26, .85) 0%, rgba(8, 18, 26, .35) 45%, rgba(8, 18, 26, .05) 100%),
+        url('../../resources/images/51.jpg') center 40% / cover no-repeat,
+        #1d2a33;
+    color: #fff;
+    font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+    box-shadow: var(--shadow-lg);
+}
+
+body:has(> h1 + ul):not(:has(> ul:nth-of-type(2) > li)) > h1::before {
+    content: "Bienvenue";
+    order: -1;
+    margin-bottom: .75rem;
+    color: #7fe0b0;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+body:has(> h1 + ul):not(:has(> ul:nth-of-type(2) > li)) > h1::after {
+    content: "Trouvez l'hôtel qui vous ressemble et réservez votre séjour en quelques clics.";
+    width: auto;
+    height: auto;
+    max-width: 46ch;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 3px solid var(--blue);
+    border-radius: 0;
+    background: none;
+    color: rgba(255, 255, 255, .88);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.55;
+}
+
+body > ul:nth-of-type(2):not(:has(li)) {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Liste des hôtels (lsthotelV.php) : cartes
+   -------------------------------------------------------------------------- */
+body > ul:nth-of-type(2):has(> li) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > ul:nth-of-type(2) > br {
+    display: none;
+}
+
+body > ul:nth-of-type(2) > li {
+    padding: 1.5rem 1.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font-size: .93rem;
+    line-height: 1.95;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body > ul:nth-of-type(2) > li:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Nom de l'hôtel */
+body > ul:nth-of-type(2) > li::first-line {
+    color: var(--ink);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+/* Logos des équipements */
+body > ul:nth-of-type(2) > li > img[src$=".png"] {
+    width: 24px;
+    height: 24px;
+    margin: 0 .1rem;
+    vertical-align: middle;
+}
+
+/* Photos : la première en grand, les suivantes en vignettes */
+body > ul:nth-of-type(2) > li > img[src$=".jpg"] {
+    display: inline-block;
+    width: calc(25% - 6px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 8px 8px 0 0;
+    border-radius: 8px;
+    object-fit: cover;
+    vertical-align: top;
+}
+
+body > ul:nth-of-type(2) > li > img[src$=".jpg"]:last-of-type {
+    margin-right: 0;
+}
+
+body > ul:nth-of-type(2) > li > img[src$=".jpg"]:not(img[src$=".jpg"] ~ img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1rem 0 0;
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Formulaires : cartes
+   -------------------------------------------------------------------------- */
+body > form {
+    margin: 0 0 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* Champs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select {
+    padding: .7rem .95rem;
+    border: 1px solid #cfd8d3;
+    border-radius: var(--radius-sm);
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="date"]:hover,
+select:hover {
+    border-color: #aab8b0;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: var(--green);
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+select {
+    min-width: min(100%, 320px);
+    padding-right: 2.75rem;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7682' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right .95rem center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0 .45rem 0 1.4rem;
+    vertical-align: -.2em;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+input[type="hidden"] + input[type="checkbox"] {
+    margin-left: 0;
+}
+
+/* Boutons */
+input[type="submit"],
+button,
+.btn.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .72rem 1.45rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 131, 79, .25);
+    transition: background-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+
+input[type="submit"]:hover,
+button:hover,
+.btn.btn-primary:hover {
+    background: var(--green-dark);
+    color: #fff;
+}
+
+input[type="submit"]:active,
+button:active,
+.btn.btn-primary:active {
+    transform: translateY(1px);
+}
+
+input[type="submit"]:focus-visible,
+button:focus-visible,
+.btn.btn-primary:focus,
+.btn.btn-primary:focus-visible {
+    outline: none;
+    background: var(--green-dark);
+    box-shadow: var(--ring);
+}
+
+/* --------------------------------------------------------------------------
+   Connexion / création de compte
+   -------------------------------------------------------------------------- */
+body:has(form[action="connexion"]) > h2,
+body:has(form[action="client"]) > h2 {
+    max-width: 460px;
+    margin: 1rem auto 1.5rem;
+    text-align: center;
+}
+
+form[action="connexion"],
+form[action="client"] {
+    max-width: 460px;
+    margin-inline: auto !important;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+form[action="connexion"] br,
+form[action="client"] br {
+    display: none;
+}
+
+form[action="connexion"] input:not([type="submit"]),
+form[action="client"] input:not([type="submit"]) {
+    display: block;
+    width: 100%;
+    margin: .4rem 0 1.25rem;
+}
+
+form[action="connexion"] input[type="submit"],
+form[action="client"] input[type="submit"] {
+    width: 100%;
+    margin-top: .5rem;
+    padding-block: .85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Rechercher un hôtel (rechercherV.php)
+   -------------------------------------------------------------------------- */
+form[action="rechercher"] select {
+    margin: 0 .5rem .5rem 0;
+}
+
+form[action="rechercher"] h2 {
+    margin: 2rem 0 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+form[action="rechercher"] p {
+    margin: .3rem 0;
+}
+
+form[action="rechercher"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .6rem 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+form[action="rechercher"] ul li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .3rem .85rem .3rem .4rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #f8faf9;
+    color: var(--ink);
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+form[action="rechercher"] ul li img {
+    order: -1;
+    width: 24px;
+    height: 24px;
+}
+
+form[action="rechercher"] .row {
+    margin-top: .6rem;
+    row-gap: 1.5rem;
+}
+
+form[action="rechercher"] .row img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+}
+
+/* --------------------------------------------------------------------------
+   Réservation (reservationV.php)
+   -------------------------------------------------------------------------- */
+form[action="reservation"][method="get"] {
+    line-height: 2.6;
+}
+
+form[action="reservation"][method="get"] select {
+    margin-bottom: .5rem;
+}
+
+form[action="reservation"][method="get"] input[type="date"] {
+    margin: 0 .4rem;
+}
+
+form[action="reservation"] button,
+form[action="reservation"] button.btn.btn-primary {
+    display: flex;
+    margin-top: 1.25rem;
+}
+
+form[action="reservation"][method="post"] {
+    margin-top: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 2.4;
+}
+
+/* Réservation enregistrée (reservationfaiteV.php) */
+body:has(> h1 + br) {
+    font-size: 1.05rem;
+}
+
+body:has(> h1 + br) > h1::before {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Mes réservations (reservationClientV.php)
+   -------------------------------------------------------------------------- */
+form[action="reservationClient"] p {
+    margin: .15rem 0;
+}
+
+form[action="reservationClient"] p:nth-of-type(4n + 1) {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+form[action="reservationClient"] p:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+form[action="reservationClient"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+form[action="reservationClient"] ul li {
+    padding: .2rem .8rem;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+form[action="reservationClient"] ul li::before {
+    content: "Chambre ";
+}
+
+form[action="reservationClient"]:not(:has(p))::before {
+    content: "Vous n'avez aucune réservation pour le moment.";
+    color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Petits écrans
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+    body > ul:first-of-type {
+        gap: .15rem;
+        padding-block: .6rem;
+    }
+
+    body > ul:first-of-type::before {
+        flex-basis: 100%;
+        height: 40px;
+        margin-bottom: .35rem;
+    }
+
+    body > ul:first-of-type a {
+        padding: .4rem .7rem;
+    }
+
+    body > ul:first-of-type li:last-child {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
